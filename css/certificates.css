@@ -1,0 +1,308 @@
+/* ============================================================
+   QuizCraft - certificates.css
+   Certificate templates (Level 1/2/3), grade colors,
+   gallery grid, print styles, certificate modal
+   ============================================================ */
+
+/* ── Certificate Base ─────────────────────────────────────── */
+.qc-cert {
+  position: relative;
+  font-family: 'Georgia', 'Times New Roman', serif;
+  transition: box-shadow 0.3s ease;
+  animation: qc-scale-in 0.4s ease;
+}
+
+.qc-cert:hover {
+  box-shadow: 0 12px 60px rgba(0,0,0,0.5) !important;
+}
+
+/* Decorative watermark */
+.qc-cert::after {
+  content: '🧠';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 10rem;
+  opacity: 0.025;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* All cert children above watermark */
+.qc-cert > * { position: relative; z-index: 1; }
+
+/* ── Corner Ornaments ─────────────────────────────────────── */
+.qc-cert__corner {
+  position: absolute;
+  font-size: 1.3rem;
+  opacity: 0.35;
+  pointer-events: none;
+  user-select: none;
+  z-index: 2;
+}
+
+.qc-cert__corner--tl { top: 14px;  left: 18px;  }
+.qc-cert__corner--tr { top: 14px;  right: 18px; }
+.qc-cert__corner--bl { bottom: 14px; left: 18px;  }
+.qc-cert__corner--br { bottom: 14px; right: 18px; }
+
+/* ── Grade Variants ───────────────────────────────────────── */
+
+/* Gold */
+.qc-cert--gold {
+  border-color: #f59e0b !important;
+  box-shadow: 0 0 40px rgba(245,158,11,0.25), 0 0 0 1px rgba(245,158,11,0.15) !important;
+}
+.qc-cert--gold .qc-cert__corner { color: #f59e0b; }
+
+/* Silver */
+.qc-cert--silver {
+  border-color: #94a3b8 !important;
+  box-shadow: 0 0 30px rgba(148,163,184,0.2), 0 0 0 1px rgba(148,163,184,0.1) !important;
+}
+.qc-cert--silver .qc-cert__corner { color: #94a3b8; }
+
+/* Bronze */
+.qc-cert--bronze {
+  border-color: #b45309 !important;
+  box-shadow: 0 0 30px rgba(180,83,9,0.2), 0 0 0 1px rgba(180,83,9,0.1) !important;
+}
+.qc-cert--bronze .qc-cert__corner { color: #b45309; }
+
+/* ── Level Badge ──────────────────────────────────────────── */
+.qc-cert-level-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 14px;
+  border-radius: 20px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  font-family: 'Inter', sans-serif;
+}
+
+.qc-cert-level-1 { background: rgba(99,102,241,0.15);  color: #818cf8; border: 1px solid rgba(99,102,241,0.3); }
+.qc-cert-level-2 { background: rgba(6,182,212,0.15);   color: #22d3ee; border: 1px solid rgba(6,182,212,0.3);  }
+.qc-cert-level-3 { background: rgba(245,158,11,0.15);  color: #fbbf24; border: 1px solid rgba(245,158,11,0.3); }
+
+/* ── Certificate Gallery Grid ─────────────────────────────── */
+.qc-cert-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 16px;
+}
+
+/* ── Certificate Card (gallery) ───────────────────────────── */
+.qc-cert-card {
+  background: var(--qc-glass);
+  border: 1px solid var(--qc-border);
+  border-radius: var(--qc-radius-lg);
+  padding: 1.4rem 1rem;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.qc-cert-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(99,102,241,0.04), transparent 60%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.qc-cert-card:hover {
+  transform: translateY(-6px) scale(1.01);
+  box-shadow: var(--qc-shadow-lg);
+}
+.qc-cert-card:hover::before { opacity: 1; }
+
+/* ── QR Code Container ────────────────────────────────────── */
+.qc-cert-qr {
+  display: inline-block;
+  background: #fff;
+  padding: 6px;
+  border-radius: 8px;
+}
+
+/* ── Certificate Separator Line ───────────────────────────── */
+.qc-cert-divider {
+  width: 60px;
+  height: 2px;
+  margin: 12px auto;
+  border-radius: 2px;
+}
+
+/* ── Certificate Signature ────────────────────────────────── */
+.qc-cert-signature {
+  font-family: 'Georgia', cursive, serif;
+  font-style: italic;
+  font-size: 1.3rem;
+  padding-bottom: 4px;
+  border-bottom-width: 1px;
+  border-bottom-style: solid;
+  display: inline-block;
+}
+
+/* ── Category Progress Section ────────────────────────────── */
+.qc-cert-cat-progress {
+  border-radius: var(--qc-radius);
+  overflow: hidden;
+}
+
+.qc-cert-cat-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--qc-border);
+  transition: background var(--qc-transition);
+}
+
+.qc-cert-cat-row:last-child { border-bottom: none; }
+.qc-cert-cat-row:hover { background: rgba(255,255,255,0.03); }
+
+.qc-cert-cat-name {
+  min-width: 120px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--qc-text);
+}
+
+.qc-cert-cat-bar {
+  flex: 1;
+  height: 6px;
+  border-radius: 3px;
+  background: rgba(255,255,255,0.06);
+  overflow: hidden;
+}
+
+.qc-cert-cat-bar__fill {
+  height: 100%;
+  border-radius: 3px;
+  transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.qc-cert-cat-pct {
+  min-width: 36px;
+  text-align: right;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+/* ── Grand Master Certificate Special Effects ─────────────── */
+.qc-cert--grand-master {
+  position: relative;
+}
+
+.qc-cert--grand-master::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  background: conic-gradient(
+    #f59e0b 0deg,
+    #ef4444 90deg,
+    #6366f1 180deg,
+    #22c55e 270deg,
+    #f59e0b 360deg
+  );
+  border-radius: 18px;
+  z-index: -1;
+  animation: qc-spin-slow 6s linear infinite;
+  opacity: 0.6;
+}
+
+/* ── Modal Certificate Preview ────────────────────────────── */
+#certModal .modal-body {
+  overflow-y: auto;
+  max-height: 70vh;
+  padding: 20px;
+  background: var(--qc-bg-3);
+}
+
+#certModal .modal-content {
+  background: var(--qc-bg-3);
+  border: 1px solid var(--qc-border-2);
+}
+
+/* ── Print Styles ─────────────────────────────────────────── */
+@media print {
+  body {
+    background: white !important;
+    color: black !important;
+  }
+
+  .qc-navbar,
+  .qc-install-banner,
+  #main-nav,
+  .btn,
+  .no-print {
+    display: none !important;
+  }
+
+  .qc-cert {
+    border-width: 3px !important;
+    box-shadow: none !important;
+    page-break-inside: avoid;
+    width: 100% !important;
+    max-width: 700px !important;
+    margin: 0 auto !important;
+  }
+
+  /* Force print colors */
+  * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+
+  @page {
+    size: landscape;
+    margin: 1cm;
+  }
+}
+
+/* ── Certificate Download Animation ──────────────────────────*/
+@keyframes qc-cert-appear {
+  from {
+    opacity: 0;
+    transform: scale(0.92) translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.qc-cert-preview-enter {
+  animation: qc-cert-appear 0.4s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+/* ── Responsive ───────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .qc-cert {
+    padding: 24px 20px !important;
+  }
+
+  .qc-cert-gallery {
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 12px;
+  }
+
+  #certModal .modal-body {
+    padding: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .qc-cert {
+    padding: 16px !important;
+    border-radius: 12px !important;
+  }
+
+  .qc-cert-gallery {
+    grid-template-columns: 1fr 1fr;
+  }
+}

@@ -1,0 +1,421 @@
+/* ============================================================
+   QuizCraft - quiz.css
+   Quiz screen: question card, options, timer, palette,
+   review page, result page, answer states
+   ============================================================ */
+
+/* ── Quiz Header Bar ──────────────────────────────────────── */
+.qc-quiz-header {
+  background: var(--qc-glass);
+  border: 1px solid var(--qc-border);
+  border-radius: var(--qc-radius-lg);
+  padding: 12px 16px;
+}
+
+.qc-quiz-progress {
+  height: 4px;
+  border-radius: 2px;
+  background: var(--qc-surface-2);
+  overflow: hidden;
+}
+.qc-quiz-progress__bar {
+  background: linear-gradient(90deg, var(--qc-primary), var(--qc-accent));
+  border-radius: 2px;
+  transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  height: 100%;
+}
+
+/* ── Question Card ────────────────────────────────────────── */
+.qc-question-card {
+  padding: 1.5rem;
+  animation: qc-scale-in 0.25s ease;
+}
+
+.qc-question-card__meta {
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--qc-border);
+  margin-bottom: 4px;
+}
+
+.qc-question-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  background: linear-gradient(135deg, var(--qc-primary), var(--qc-secondary));
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.82rem;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.qc-question-text {
+  font-size: 1.05rem;
+  font-weight: 500;
+  color: var(--qc-text);
+  line-height: 1.65;
+  padding: 4px 0;
+}
+
+/* ── Answer Options ───────────────────────────────────────── */
+.qc-options {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.qc-option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  background: var(--qc-surface);
+  border: 1.5px solid var(--qc-border-2);
+  border-radius: var(--qc-radius);
+  cursor: pointer;
+  transition: all var(--qc-transition);
+  position: relative;
+  overflow: hidden;
+  user-select: none;
+}
+
+.qc-option::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(99,102,241,0.06), transparent);
+  opacity: 0;
+  transition: opacity var(--qc-transition);
+}
+
+.qc-option:hover {
+  border-color: var(--qc-primary);
+  background: rgba(99,102,241,0.06);
+  transform: translateX(3px);
+}
+.qc-option:hover::before { opacity: 1; }
+
+.qc-option--selected {
+  border-color: var(--qc-primary);
+  background: rgba(99,102,241,0.12);
+  box-shadow: 0 0 0 1px rgba(99,102,241,0.3);
+}
+.qc-option--selected::before { opacity: 1; }
+
+/* Review states */
+.qc-option--correct {
+  border-color: var(--qc-success) !important;
+  background: rgba(34,197,94,0.1) !important;
+}
+.qc-option--wrong {
+  border-color: var(--qc-danger) !important;
+  background: rgba(239,68,68,0.1) !important;
+}
+
+.qc-option__label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border: 1.5px solid var(--qc-border-2);
+  border-radius: 6px;
+  font-weight: 700;
+  font-size: 0.8rem;
+  color: var(--qc-text-muted);
+  flex-shrink: 0;
+  transition: all var(--qc-transition);
+  background: var(--qc-bg-2);
+}
+
+.qc-option--selected .qc-option__label {
+  background: var(--qc-primary);
+  border-color: var(--qc-primary);
+  color: #fff;
+}
+
+.qc-option__text {
+  font-size: 0.9rem;
+  color: var(--qc-text);
+  flex: 1;
+  line-height: 1.4;
+}
+
+.qc-option__check {
+  margin-left: auto;
+  color: var(--qc-primary-light);
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+/* ── Bookmark & Review Buttons ────────────────────────────── */
+.qc-btn-bookmark,
+.qc-btn-flag {
+  background: var(--qc-surface);
+  border: 1px solid var(--qc-border-2);
+  color: var(--qc-text-muted);
+  border-radius: var(--qc-radius-sm);
+  font-size: 1rem;
+  padding: 4px 8px;
+  line-height: 1;
+  transition: all var(--qc-transition);
+}
+.qc-btn-bookmark:hover { border-color: var(--qc-warning); color: var(--qc-warning); }
+.qc-btn-flag:hover     { border-color: var(--qc-danger);  color: var(--qc-danger);  }
+
+.qc-btn-bookmark--active {
+  background: rgba(245,158,11,0.12);
+  border-color: var(--qc-warning);
+  color: var(--qc-warning);
+}
+
+/* ── Timer ────────────────────────────────────────────────── */
+.qc-timer-wrap {
+  display: inline-block;
+}
+
+.qc-timer-svg {
+  display: block;
+  overflow: visible;
+}
+
+.qc-timer-track {
+  stroke: rgba(255,255,255,0.08);
+}
+
+.qc-timer-ring {
+  transition: stroke-dashoffset 0.9s linear, stroke 0.5s ease;
+}
+
+.qc-timer-text {
+  font-family: 'Space Grotesk', 'Inter', monospace;
+  font-weight: 700;
+  font-size: 18px;
+  fill: var(--qc-text);
+}
+
+.qc-timer-label {
+  font-size: 9px;
+  fill: var(--qc-text-muted);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+/* Timer state classes */
+.qc-timer--warning .qc-timer-text { fill: var(--qc-warning); }
+.qc-timer--critical .qc-timer-text { fill: var(--qc-danger); }
+.qc-timer--expired .qc-timer-text  { fill: var(--qc-danger); }
+
+.qc-timer--warning {
+  animation: qc-timer-pulse 1s ease-in-out infinite;
+}
+.qc-timer--critical {
+  animation: qc-timer-pulse 0.5s ease-in-out infinite;
+}
+
+@keyframes qc-timer-pulse {
+  0%, 100% { transform: scale(1); }
+  50%       { transform: scale(1.04); }
+}
+
+.qc-timer--shake {
+  animation: qc-timer-shake 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes qc-timer-shake {
+  0%, 100% { transform: translateX(0); }
+  10%, 50%, 90% { transform: translateX(-4px); }
+  30%, 70% { transform: translateX(4px); }
+}
+
+.qc-timer--paused { opacity: 0.6; }
+
+/* ── Question Palette ─────────────────────────────────────── */
+.qc-palette {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.qc-palette-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  border: 1.5px solid var(--qc-border-2);
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--qc-transition);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--qc-surface);
+  color: var(--qc-text-muted);
+}
+
+.qc-palette-btn:hover {
+  border-color: var(--qc-primary);
+  color: var(--qc-primary-light);
+  transform: scale(1.1);
+}
+
+/* Status colors */
+.qc-palette-btn--answered {
+  background: rgba(34,197,94,0.15);
+  border-color: var(--qc-success);
+  color: var(--qc-success);
+}
+.qc-palette-btn--skipped {
+  background: rgba(245,158,11,0.12);
+  border-color: var(--qc-warning);
+  color: var(--qc-warning);
+}
+.qc-palette-btn--review {
+  background: rgba(139,92,246,0.12);
+  border-color: var(--qc-secondary);
+  color: var(--qc-secondary);
+}
+.qc-palette-btn--review-answered {
+  background: rgba(139,92,246,0.2);
+  border-color: var(--qc-secondary);
+  color: var(--qc-secondary);
+}
+.qc-palette-btn--unanswered {
+  background: var(--qc-surface);
+  border-color: var(--qc-border-2);
+  color: var(--qc-text-muted);
+}
+.qc-palette-btn--current {
+  outline: 2px solid var(--qc-primary);
+  outline-offset: 1px;
+  transform: scale(1.12);
+  z-index: 1;
+  position: relative;
+}
+
+/* Palette legend dots */
+.qc-palette-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+  margin-bottom: 4px;
+}
+.qc-palette-dot--answered    { background: var(--qc-success); }
+.qc-palette-dot--unanswered  { background: var(--qc-border-2); }
+.qc-palette-dot--skipped     { background: var(--qc-warning); }
+.qc-palette-dot--review      { background: var(--qc-secondary); }
+
+/* ── Review Option Rows ───────────────────────────────────── */
+.qc-review-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border-radius: var(--qc-radius-sm);
+  background: rgba(255,255,255,0.03);
+  margin-bottom: 6px;
+  font-size: 0.88rem;
+}
+
+.qc-review-option--correct {
+  background: rgba(34,197,94,0.08);
+  border: 1px solid rgba(34,197,94,0.2);
+}
+
+.qc-review-option__marker {
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.78rem;
+  flex-shrink: 0;
+}
+
+/* ── Result Score Ring ────────────────────────────────────── */
+.qc-score-ring {
+  position: relative;
+  transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ── Live Score ───────────────────────────────────────────── */
+.qc-live-score {
+  font-size: 0.78rem;
+  border-top: 1px solid var(--qc-border);
+  padding-top: 8px;
+  margin-top: 4px;
+}
+
+/* ── Question Transition ──────────────────────────────────── */
+@keyframes qc-question-in {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.qc-question-card {
+  animation: qc-question-in 0.25s ease;
+}
+
+/* ── Confirm Submit Highlight ─────────────────────────────── */
+#submit-btn {
+  transition: all var(--qc-transition);
+}
+#submit-btn:hover {
+  transform: scale(1.03);
+  box-shadow: 0 4px 16px rgba(239,68,68,0.4);
+}
+
+/* ── Result Page ──────────────────────────────────────────── */
+.qc-result-badge {
+  display: inline-block;
+  padding: 6px 18px;
+  border-radius: 20px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  letter-spacing: 0.3px;
+}
+
+/* ── Confetti (CSS-only subtle version) ───────────────────── */
+@keyframes qc-confetti-fall {
+  0%   { transform: translateY(-20px) rotate(0deg);   opacity: 1; }
+  100% { transform: translateY(120px) rotate(720deg); opacity: 0; }
+}
+
+.qc-confetti-dot {
+  position: fixed;
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  pointer-events: none;
+  animation: qc-confetti-fall 1.5s ease-in both;
+  z-index: 9999;
+}
+
+/* ── Responsive ───────────────────────────────────────────── */
+@media (max-width: 992px) {
+  .qc-question-card { padding: 1rem; }
+  .qc-question-text { font-size: 0.95rem; }
+  .qc-option        { padding: 10px 12px; gap: 8px; }
+}
+
+@media (max-width: 768px) {
+  .qc-palette-btn { width: 28px; height: 28px; font-size: 0.68rem; }
+  .qc-timer-text  { font-size: 15px; }
+}
+
+@media (max-width: 480px) {
+  .qc-question-text { font-size: 0.88rem; }
+  .qc-option__text  { font-size: 0.82rem; }
+  .qc-option__label { width: 24px; height: 24px; font-size: 0.72rem; }
+}

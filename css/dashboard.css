@@ -1,0 +1,275 @@
+/* ============================================================
+   QuizCraft - dashboard.css
+   Home page hero, analytics dashboard, leaderboard,
+   podium, charts, admin panel, topic grid layout
+   ============================================================ */
+
+/* ── Chart Wrappers ───────────────────────────────────────── */
+.qc-chart-wrap {
+  position: relative;
+  width: 100%;
+  height: 220px;
+  padding: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.qc-chart-wrap--tall { height: 300px; }
+
+.qc-canvas {
+  width: 100% !important;
+  height: 100% !important;
+  display: block;
+}
+
+/* ── Analytics Stat Cards ─────────────────────────────────── */
+.qc-stat-card--primary  { background: linear-gradient(135deg, rgba(99,102,241,0.12),  rgba(99,102,241,0.04)); }
+.qc-stat-card--success  { background: linear-gradient(135deg, rgba(34,197,94,0.12),   rgba(34,197,94,0.04));  }
+.qc-stat-card--warning  { background: linear-gradient(135deg, rgba(245,158,11,0.12),  rgba(245,158,11,0.04)); }
+.qc-stat-card--purple   { background: linear-gradient(135deg, rgba(168,85,247,0.12),  rgba(168,85,247,0.04)); }
+.qc-stat-card--info     { background: linear-gradient(135deg, rgba(6,182,212,0.12),   rgba(6,182,212,0.04));  }
+.qc-stat-card--coral    { background: linear-gradient(135deg, rgba(251,113,133,0.12), rgba(251,113,133,0.04)); }
+
+/* ── Leaderboard Podium ───────────────────────────────────── */
+.qc-podium {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 12px;
+  padding: 24px 16px 0;
+  min-height: 220px;
+}
+
+.qc-podium__slot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+  max-width: 160px;
+  animation: qc-slide-up 0.5s ease both;
+}
+.qc-podium__slot--1 { animation-delay: 0.1s; }
+.qc-podium__slot--2 { animation-delay: 0.2s; }
+.qc-podium__slot--3 { animation-delay: 0.3s; }
+
+.qc-podium__avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--qc-primary), var(--qc-secondary));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 6px;
+  box-shadow: 0 4px 16px rgba(99,102,241,0.4);
+}
+
+.qc-podium__name {
+  font-weight: 700;
+  font-size: 0.85rem;
+  color: var(--qc-text);
+  text-align: center;
+  margin-bottom: 2px;
+}
+
+.qc-podium__score {
+  font-weight: 800;
+  font-size: 1rem;
+  margin-bottom: 2px;
+}
+
+.qc-podium__topic {
+  font-size: 0.68rem;
+  margin-bottom: 8px;
+  text-align: center;
+}
+
+.qc-podium__stand {
+  width: 100%;
+  border-radius: 8px 8px 0 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-top: 12px;
+  transition: all 0.4s ease;
+}
+
+.qc-podium__rank { font-size: 1.4rem; }
+
+/* ── Leaderboard Row Highlight ────────────────────────────── */
+.qc-lb-row--me td:first-child {
+  border-left: 3px solid var(--qc-primary);
+}
+
+/* ── Topic Performance List ───────────────────────────────── */
+.qc-topic-list-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--qc-border);
+  transition: background var(--qc-transition);
+}
+.qc-topic-list-item:hover {
+  background: rgba(255,255,255,0.03);
+}
+.qc-topic-list-item:last-child { border-bottom: none; }
+
+/* ── Readiness Ring (Interview Mode) ──────────────────────── */
+.qc-readiness-ring {
+  transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ── Admin Dashboard ──────────────────────────────────────── */
+.qc-admin-badge {
+  background: linear-gradient(135deg, rgba(245,158,11,0.15), rgba(239,68,68,0.1));
+  border: 1px solid rgba(245,158,11,0.3);
+  border-radius: 20px;
+  padding: 3px 12px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--qc-warning);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* ── Category Card (certificate progress) ─────────────────── */
+.qc-cat-progress-card {
+  background: var(--qc-glass);
+  border: 1px solid var(--qc-border);
+  border-radius: var(--qc-radius);
+  padding: 12px 16px;
+  margin-bottom: 10px;
+  transition: all var(--qc-transition);
+}
+.qc-cat-progress-card:hover {
+  border-color: var(--qc-border-2);
+  background: var(--qc-surface);
+}
+
+/* ── Language Usage Bars ──────────────────────────────────── */
+.qc-lang-bar-label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  min-width: 80px;
+}
+
+/* ── Home Feature Cards ───────────────────────────────────── */
+.qc-card--feature .fs-2 {
+  transition: transform var(--qc-transition);
+}
+.qc-card--feature:hover .fs-2 {
+  transform: scale(1.2) rotate(-5deg);
+}
+
+/* ── Streak Card ──────────────────────────────────────────── */
+.qc-card--streak {
+  position: relative;
+  overflow: hidden;
+}
+.qc-card--streak::after {
+  content: '🔥';
+  position: absolute;
+  right: -10px;
+  bottom: -10px;
+  font-size: 5rem;
+  opacity: 0.06;
+  pointer-events: none;
+}
+
+/* ── Weekly Trend Empty State ─────────────────────────────── */
+.qc-chart-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  gap: 8px;
+  color: var(--qc-text-muted);
+  font-size: 0.85rem;
+}
+.qc-chart-empty__icon {
+  font-size: 2.5rem;
+  opacity: 0.4;
+}
+
+/* ── Table Overrides ──────────────────────────────────────── */
+.table > :not(caption) > * > * {
+  background: transparent;
+  color: var(--qc-text);
+  border-color: var(--qc-border);
+  padding: 0.6rem 0.8rem;
+}
+.table thead th {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--qc-text-muted);
+  font-weight: 600;
+  border-bottom: 1px solid var(--qc-border-2);
+}
+.table-hover > tbody > tr:hover > * {
+  background: rgba(99,102,241,0.04);
+}
+
+/* ── Progress Bars ────────────────────────────────────────── */
+.progress {
+  background: rgba(255,255,255,0.06) !important;
+  border-radius: 4px;
+  overflow: hidden;
+}
+.progress-bar {
+  transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ── Home Stats Section ───────────────────────────────────── */
+.qc-home-stat-val {
+  font-size: 2.2rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, var(--qc-primary-light), var(--qc-accent));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1;
+}
+
+/* ── Accordion ────────────────────────────────────────────── */
+.accordion-item {
+  background: transparent !important;
+}
+.accordion-button {
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+.accordion-button:focus {
+  box-shadow: none;
+  border-color: var(--qc-border);
+}
+.accordion-body {
+  font-size: 0.84rem;
+  padding-top: 8px;
+}
+
+/* ── Responsive Adjustments ───────────────────────────────── */
+@media (max-width: 768px) {
+  .qc-chart-wrap       { height: 180px; }
+  .qc-chart-wrap--tall { height: 240px; }
+
+  .qc-podium {
+    gap: 6px;
+    padding: 16px 8px 0;
+    min-height: 160px;
+  }
+  .qc-podium__avatar { width: 36px; height: 36px; font-size: 0.9rem; }
+  .qc-podium__name   { font-size: 0.72rem; }
+  .qc-podium__score  { font-size: 0.85rem; }
+}
+
+@media (max-width: 480px) {
+  .qc-podium__slot { max-width: 100px; }
+  .qc-podium__stand { border-radius: 6px 6px 0 0; }
+}

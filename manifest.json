@@ -1,0 +1,44 @@
+{
+  "name": "QuizCraft - Ultimate Quiz Platform",
+  "short_name": "QuizCraft",
+  "description": "A comprehensive quiz application covering Programming, GK, History, Science, Mathematics, and more.",
+  "version": "1.0.0",
+  "start_url": "/index.html",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "theme_color": "#6366f1",
+  "background_color": "#0f0f1a",
+  "lang": "en",
+  "categories": ["education", "quiz", "learning"],
+  "icons": [
+    {
+      "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%236366f1'/><text y='.9em' font-size='70' x='15'>🧠</text></svg>",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Start Quiz",
+      "short_name": "Quiz",
+      "description": "Jump directly to topic selection",
+      "url": "/index.html#topics"
+    },
+    {
+      "name": "Leaderboard",
+      "short_name": "Ranks",
+      "description": "View the leaderboard",
+      "url": "/index.html#leaderboard"
+    },
+    {
+      "name": "My Certificates",
+      "short_name": "Certificates",
+      "description": "View your earned certificates",
+      "url": "/index.html#certificates"
+    }
+  ],
+  "related_applications": [],
+  "prefer_related_applications": false
+}
