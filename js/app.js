@@ -210,6 +210,9 @@ const App = (() => {
     // Render nav
     _renderNav();
 
+    // Bind language select (delegated, called once)
+    _bindNavLangSelect();
+
     // Initial route
     _handleRoute();
 
@@ -245,7 +248,6 @@ const App = (() => {
       ? '?' + new URLSearchParams(params).toString() : '';
     window.location.hash = route + query;
   }
-  window.App = { navigate, showToast, t };
 
   // ─── Page Renderer ─────────────────────────────────────────────────────────
   function _renderPage(route) {
@@ -619,7 +621,6 @@ const App = (() => {
 
     _showDifficultyModal(name, category);
   }
-  window.App._selectTopic = _selectTopic;
 
   function _showDifficultyModal(name, category) {
     const lang     = Storage.Language.get();
@@ -993,7 +994,6 @@ const App = (() => {
     QuizEngine.selectOption(index);
     SoundManager.play('click');
   }
-  window.App._selectOption = _selectOption;
 
   function _confirmSubmit() {
     const summary = QuizEngine.getPaletteSummary();
@@ -1515,24 +1515,24 @@ const App = (() => {
 
             <div class="d-flex align-items-center gap-2 ms-auto">
               <!-- Theme toggle -->
-              <button class="btn btn-sm qc-icon-btn" id="nav-theme-btn" title="Toggle theme">
+              <button class="btn btn-sm qc-icon-btn" data-action="toggle-theme" title="Toggle theme">
                 ${Storage.Theme.isDark() ? '☀️' : '🌙'}
               </button>
 
               <!-- Sound toggle -->
-              <button class="btn btn-sm qc-icon-btn" id="nav-sound-btn" title="Toggle sound">
+              <button class="btn btn-sm qc-icon-btn" data-action="toggle-sound" title="Toggle sound">
                 ${Storage.Sound.isMuted() ? '🔇' : '🔊'}
               </button>
 
               <!-- Language selector -->
-              <select class="form-select form-select-sm qc-lang-select" id="nav-lang-sel">
+              <select class="form-select form-select-sm qc-lang-select" data-action="change-lang" id="nav-lang-sel">
                 <option value="en" ${Storage.Language.get() === 'en' ? 'selected' : ''}>🇬🇧</option>
                 <option value="hi" ${Storage.Language.get() === 'hi' ? 'selected' : ''}>🇮🇳</option>
                 <option value="te" ${Storage.Language.get() === 'te' ? 'selected' : ''}>🏳️</option>
               </select>
 
               <!-- Profile avatar -->
-              <button class="btn p-0 qc-nav-avatar" onclick="App.navigate('settings')" title="${profile.name || 'Settings'}">
+              <button class="btn p-0 qc-nav-avatar" data-action="go-settings" title="${profile.name || 'Settings'}">
                 ${profile.avatar || '🧠'}
                 <span class="qc-nav-level">L${xp.level}</span>
               </button>
@@ -1541,21 +1541,7 @@ const App = (() => {
         </div>
       </nav>`;
 
-    // Nav bindings
-    document.getElementById('nav-theme-btn')?.addEventListener('click', () => {
-      const next = Storage.Theme.toggle();
-      _applyTheme(next);
-      _renderNav();
-    });
-    document.getElementById('nav-sound-btn')?.addEventListener('click', () => {
-      Storage.Sound.toggle();
-      _renderNav();
-    });
-    document.getElementById('nav-lang-sel')?.addEventListener('change', e => {
-      Storage.Language.set(e.target.value);
-      _applyLanguage(e.target.value);
-      _renderPage(_currentRoute);
-    });
+    // Nav bindings handled by global delegation in _handleGlobalClick
   }
 
   function _navLink(route, icon, label, badge = 0) {
@@ -1576,7 +1562,38 @@ const App = (() => {
 
   // ─── Global Events ─────────────────────────────────────────────────────────
   function _handleGlobalClick(e) {
-    // Nothing to handle globally beyond delegated events
+    const action = e.target.closest('[data-action]')?.dataset.action;
+    if (!action) return;
+
+    switch (action) {
+      case 'toggle-theme': {
+        const next = Storage.Theme.toggle();
+        _applyTheme(next);
+        _renderNav();
+        break;
+      }
+      case 'toggle-sound': {
+        Storage.Sound.toggle();
+        if (!Storage.Sound.isMuted()) SoundManager.play('click');
+        _renderNav();
+        break;
+      }
+      case 'go-settings': {
+        navigate('settings');
+        break;
+      }
+    }
+  }
+
+  // Language select change (needs separate listener since it's a <select>)
+  function _bindNavLangSelect() {
+    document.addEventListener('change', e => {
+      if (e.target.dataset.action === 'change-lang') {
+        Storage.Language.set(e.target.value);
+        _applyLanguage(e.target.value);
+        _renderPage(_currentRoute);
+      }
+    });
   }
 
   function _handleKeydown(e) {
@@ -1712,9 +1729,12 @@ const App = (() => {
   }
 
   // ─── Public API ────────────────────────────────────────────────────────────
-  return { init, navigate, showToast, t };
+  return { init, navigate, showToast, t, _selectTopic, _selectOption };
 
 })();
+
+// Set window.App AFTER the IIFE so ALL functions are included
+window.App = App;
 
 // ─── Boot ─────────────────────────────────────────────────────────────────────
 window.addEventListener('DOMContentLoaded', () => App.init());

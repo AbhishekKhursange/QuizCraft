@@ -176,6 +176,18 @@ a:hover { color: var(--qc-primary); }
   background-clip: text;
 }
 
+.qc-navbar .navbar-collapse {
+  overflow-x: auto;
+}
+
+.qc-navbar .navbar-nav {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.qc-navbar .navbar-nav::-webkit-scrollbar { display: none; }
+
 .qc-nav-link {
   color: var(--qc-text-muted) !important;
   font-size: 0.85rem;
@@ -184,6 +196,24 @@ a:hover { color: var(--qc-primary); }
   border-radius: var(--qc-radius-sm);
   transition: all var(--qc-transition);
   white-space: nowrap;
+}
+
+/* Shrink nav links on medium screens */
+@media (min-width: 992px) and (max-width: 1280px) {
+  .qc-nav-link {
+    font-size: 0.75rem !important;
+    padding: 0.35rem 0.5rem !important;
+  }
+  .qc-navbar__name { display: none; }
+  .qc-lang-select  { max-width: 50px; }
+}
+
+/* On large screens show everything */
+@media (min-width: 1281px) {
+  .qc-nav-link {
+    font-size: 0.85rem;
+    padding: 0.4rem 0.75rem !important;
+  }
 }
 .qc-nav-link:hover,
 .qc-nav-link--active {
@@ -585,9 +615,8 @@ a:hover { color: var(--qc-primary); }
 
 /* ── Float Animations (hero) ──────────────────────────────── */
 @keyframes qc-float {
-  0%, 100% { transform: translateY(0px) rotate(0deg); }
-  33%       { transform: translateY(-10px) rotate(2deg); }
-  66%       { transform: translateY(-5px) rotate(-1deg); }
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-8px); }
 }
 
 @keyframes qc-pulse-ring {
@@ -728,11 +757,12 @@ a:hover { color: var(--qc-primary); }
   color: var(--qc-text);
   white-space: nowrap;
   box-shadow: var(--qc-shadow-sm);
+  will-change: transform;
 }
-.qc-float-card--1 { top: 8%;  left: 5%;  animation: qc-float 4s ease-in-out infinite; }
-.qc-float-card--2 { top: 15%; right: 5%; animation: qc-float 4s ease-in-out infinite 1s; }
-.qc-float-card--3 { bottom: 20%; left: 0%; animation: qc-float 4s ease-in-out infinite 2s; }
-.qc-float-card--4 { bottom: 12%; right: 0%; animation: qc-float 4s ease-in-out infinite 0.5s; }
+.qc-float-card--1 { top: 8%;  left: 5%;  animation: qc-float 5s ease-in-out infinite; }
+.qc-float-card--2 { top: 15%; right: 5%; animation: qc-float 5s ease-in-out infinite 1.2s; }
+.qc-float-card--3 { bottom: 20%; left: 0%; animation: qc-float 5s ease-in-out infinite 2.4s; }
+.qc-float-card--4 { bottom: 12%; right: 0%; animation: qc-float 5s ease-in-out infinite 0.6s; }
 
 /* ── Main Content ─────────────────────────────────────────── */
 #main-content {
