@@ -152,10 +152,11 @@ a:hover { color: var(--qc-primary); }
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
   border-bottom: 1px solid var(--qc-border);
-  padding: 0.6rem 1rem;
-  position: sticky;
-  top: 0;
-  z-index: 1000;
+  padding: 0.5rem 0;
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 1030;
+  width: 100%;
 }
 
 .qc-navbar__brand {
@@ -176,44 +177,37 @@ a:hover { color: var(--qc-primary); }
   background-clip: text;
 }
 
-.qc-navbar .navbar-collapse {
-  overflow-x: auto;
-}
-
 .qc-navbar .navbar-nav {
-  flex-wrap: nowrap;
-  overflow-x: auto;
-  -ms-overflow-style: none;
-  scrollbar-width: none;
+  flex-wrap: wrap;
 }
-.qc-navbar .navbar-nav::-webkit-scrollbar { display: none; }
 
 .qc-nav-link {
   color: var(--qc-text-muted) !important;
-  font-size: 0.85rem;
+  font-size: 0.82rem;
   font-weight: 500;
-  padding: 0.4rem 0.75rem !important;
+  padding: 0.35rem 0.6rem !important;
   border-radius: var(--qc-radius-sm);
   transition: all var(--qc-transition);
   white-space: nowrap;
 }
 
-/* Shrink nav links on medium screens */
-@media (min-width: 992px) and (max-width: 1280px) {
-  .qc-nav-link {
-    font-size: 0.75rem !important;
-    padding: 0.35rem 0.5rem !important;
-  }
+/* Medium screens (992–1199px): icon only, hide label */
+@media (min-width: 992px) and (max-width: 1199px) {
+  .qc-nav-label   { display: none; }
   .qc-navbar__name { display: none; }
-  .qc-lang-select  { max-width: 50px; }
+  .qc-nav-link    { padding: 0.35rem 0.5rem !important; font-size: 0.9rem; }
+  .qc-lang-select { width: 46px !important; }
 }
 
-/* On large screens show everything */
-@media (min-width: 1281px) {
-  .qc-nav-link {
-    font-size: 0.85rem;
-    padding: 0.4rem 0.75rem !important;
-  }
+/* Large screens (1200–1399px): short labels */
+@media (min-width: 1200px) and (max-width: 1399px) {
+  .qc-nav-link  { font-size: 0.78rem; padding: 0.35rem 0.5rem !important; }
+  .qc-navbar__name { display: none; }
+}
+
+/* XL screens (1400px+): full labels */
+@media (min-width: 1400px) {
+  .qc-nav-link  { font-size: 0.85rem; padding: 0.4rem 0.75rem !important; }
 }
 .qc-nav-link:hover,
 .qc-nav-link--active {
@@ -616,7 +610,7 @@ a:hover { color: var(--qc-primary); }
 /* ── Float Animations (hero) ──────────────────────────────── */
 @keyframes qc-float {
   0%, 100% { transform: translateY(0px); }
-  50%       { transform: translateY(-8px); }
+  50%       { transform: translateY(-6px); }
 }
 
 @keyframes qc-pulse-ring {
