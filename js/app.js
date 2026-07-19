@@ -527,14 +527,19 @@ const App = (() => {
 
   // ─── Select Topic (triggered by delegation) ────────────────────────────────
   function _selectTopic(name, category, difficulty) {
+    console.log('[QuizCraft] Topic selected:', name, category, difficulty);
+    if (!name) { console.warn('[QuizCraft] No topic name provided'); return; }
+
     SoundManager.play('click');
-    _pendingTopic = { name, category, difficulty };
+    _pendingTopic = { name, category, difficulty: difficulty || 'medium' };
 
     if (!Storage.UserProfile.exists()) {
+      console.log('[QuizCraft] No profile — redirecting to setup');
       navigate('profile-setup');
       return;
     }
-    _showDifficultyModal(name, category, difficulty);
+    console.log('[QuizCraft] Opening difficulty modal');
+    _showDifficultyModal(name, category, difficulty || 'medium');
   }
 
   function _showDifficultyModal(name, category, defaultDiff) {
@@ -1347,6 +1352,7 @@ const App = (() => {
     const el     = e.target.closest('[data-action]');
     if (!el) return;
     const action = el.dataset.action;
+    console.log('[QuizCraft] Action:', action, el.dataset);
 
     switch(action) {
       case 'toggle-theme':
