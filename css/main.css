@@ -93,7 +93,7 @@ body {
   color: var(--qc-text);
   min-height: 100vh;
   line-height: 1.6;
-  /* overflow-x removed — it breaks position:sticky on navbar */
+  overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -111,7 +111,6 @@ body::before {
 }
 
 #app-root { position: relative; z-index: 1; }
-.qc-page-wrap { overflow-x: hidden; }
 
 /* ── Typography ───────────────────────────────────────────── */
 h1, h2, h3, h4, h5, h6 {
@@ -149,22 +148,15 @@ a:hover { color: var(--qc-primary); }
 
 /* ── Navbar ───────────────────────────────────────────────── */
 .qc-navbar {
-  background: rgba(15,15,26,0.92);
+  background: var(--qc-glass);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
   border-bottom: 1px solid var(--qc-border);
   padding: 0.5rem 0;
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  z-index: 9999;
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 1030;
   width: 100%;
-}
-
-/* Push content below fixed navbar */
-#main-content {
-  padding-top: 64px;
 }
 
 .qc-navbar__brand {
@@ -761,10 +753,10 @@ a:hover { color: var(--qc-primary); }
   box-shadow: var(--qc-shadow-sm);
   will-change: transform;
 }
-.qc-float-card--1 { top: 8%;  left: 5%;  }
-.qc-float-card--2 { top: 15%; right: 5%; }
-.qc-float-card--3 { bottom: 20%; left: 0%; }
-.qc-float-card--4 { bottom: 12%; right: 0%; }
+.qc-float-card--1 { top: 8%;  left: 5%;  animation: qc-float 5s ease-in-out infinite; }
+.qc-float-card--2 { top: 15%; right: 5%; animation: qc-float 5s ease-in-out infinite 1.2s; }
+.qc-float-card--3 { bottom: 20%; left: 0%; animation: qc-float 5s ease-in-out infinite 2.4s; }
+.qc-float-card--4 { bottom: 12%; right: 0%; animation: qc-float 5s ease-in-out infinite 0.6s; }
 
 /* ── Main Content ─────────────────────────────────────────── */
 #main-content {
