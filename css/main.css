@@ -377,7 +377,7 @@ a:hover { color: var(--qc-primary); }
   text-align: center;
   transition: all var(--qc-transition);
 }
-.qc-stat-card:hover { transform: translateY(-2px); }
+.qc-stat-card:hover { box-shadow: var(--qc-shadow-sm); }
 .qc-stat-card--primary { border-color: rgba(99,102,241,0.25); }
 .qc-stat-card--success { border-color: rgba(34,197,94,0.25); }
 .qc-stat-card--warning { border-color: rgba(245,158,11,0.25); }
@@ -786,8 +786,7 @@ a:hover { color: var(--qc-primary); }
   border: 1px solid var(--qc-border);
   border-radius: var(--qc-radius-lg);
   padding: 1.2rem;
-  cursor: pointer;
-  transition: all var(--qc-transition-slow);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
   position: relative;
   overflow: hidden;
 }
@@ -797,12 +796,12 @@ a:hover { color: var(--qc-primary); }
   inset: 0;
   background: linear-gradient(135deg, rgba(99,102,241,0.04), transparent);
   opacity: 0;
-  transition: opacity var(--qc-transition);
+  transition: opacity 0.2s ease;
+  pointer-events: none;
 }
 .qc-topic-card:hover {
   border-color: var(--qc-primary);
-  transform: translateY(-4px);
-  box-shadow: var(--qc-shadow), var(--qc-glow);
+  box-shadow: 0 0 0 1px rgba(99,102,241,0.3), 0 4px 20px rgba(99,102,241,0.15);
 }
 .qc-topic-card:hover::before { opacity: 1; }
 

@@ -448,12 +448,7 @@ const App = (() => {
            data-category="${topic.category}"
            data-difficulty="${topic.difficulty}"
            data-name="${topic.name.toLowerCase()}">
-        <div class="qc-topic-card h-100"
-             data-action="select-topic"
-             data-topic="${topic.name}"
-             data-cat="${topic.category}"
-             data-diff="${topic.difficulty.toLowerCase()}"
-             style="cursor:pointer">
+        <div class="qc-topic-card h-100">
           ${hasCert?'<div class="qc-topic-card__cert-badge">🏆</div>':''}
           <div class="qc-topic-card__icon">${topic.icon}</div>
           <div class="qc-topic-card__name">${topic.name}</div>
@@ -1371,7 +1366,6 @@ const App = (() => {
       case 'go-results':    navigate('results');      break;
       case 'go-achievements': navigate('achievements'); break;
       case 'select-topic': {
-        e.stopPropagation();
         const topic = el.dataset.topic;
         const cat   = el.dataset.cat;
         const diff  = el.dataset.diff;
