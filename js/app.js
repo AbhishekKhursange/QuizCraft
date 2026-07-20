@@ -443,6 +443,11 @@ const App = (() => {
     const scoreColor= avgScore>=80?'#22c55e':avgScore>=60?'#f59e0b':'#ef4444';
     const diffColor = { Easy:'#22c55e', Medium:'#f59e0b', Hard:'#ef4444' };
 
+    // Escape topic name for safe use in onclick
+    const safeName = topic.name.replace(/'/g, "\\'");
+    const safeCat  = topic.category.replace(/'/g, "\\'");
+    const safeDiff = topic.difficulty.toLowerCase();
+
     return `
       <div class="col-xl-3 col-lg-4 col-md-6 topic-card-wrap"
            data-category="${topic.category}"
@@ -457,7 +462,7 @@ const App = (() => {
             <span class="badge" style="background:${diffColor[topic.difficulty]}22;color:${diffColor[topic.difficulty]}">
               ${topic.difficulty}
             </span>
-            <span class="text-muted small">${topic.totalQuestions} Qs · ${topic.duration}${t('minutes')}</span>
+            <span class="text-muted small">${topic.totalQuestions} Qs · ${topic.duration}min</span>
           </div>
           ${attempted ? `
             <div class="mt-2">
@@ -470,14 +475,11 @@ const App = (() => {
               </div>
             </div>` : '<div class="text-muted small mt-2">Not attempted yet</div>'}
           <button class="btn qc-btn-primary w-100 mt-3 btn-sm"
-                  data-action="select-topic"
-                  data-topic="${topic.name}"
-                  data-cat="${topic.category}"
-                  data-diff="${topic.difficulty.toLowerCase()}">
-            ${t('startQuiz')} →
+                  onclick="window._startQuiz('${safeName}','${safeCat}','${safeDiff}')">
+            Start Quiz →
           </button>
         </div>
-      </div>`;
+      </div>`
   }
 
   function _bindTopicFilters(topics, analytics, lang) {
@@ -527,14 +529,19 @@ const App = (() => {
 
   // ─── Select Topic (triggered by delegation) ────────────────────────────────
   function _selectTopic(name, category, difficulty) {
+    console.log('[QuizCraft] Topic selected:', name, category, difficulty);
+    if (!name) { console.warn('[QuizCraft] No topic name provided'); return; }
+
     SoundManager.play('click');
-    _pendingTopic = { name, category, difficulty };
+    _pendingTopic = { name, category, difficulty: difficulty || 'medium' };
 
     if (!Storage.UserProfile.exists()) {
+      console.log('[QuizCraft] No profile — redirecting to setup');
       navigate('profile-setup');
       return;
     }
-    _showDifficultyModal(name, category, difficulty);
+    console.log('[QuizCraft] Opening difficulty modal');
+    _showDifficultyModal(name, category, difficulty || 'medium');
   }
 
   function _showDifficultyModal(name, category, defaultDiff) {
@@ -677,6 +684,10 @@ const App = (() => {
 
   // ─── QUIZ ──────────────────────────────────────────────────────────────────
   function _renderQuiz(main) {
+    // Use either internal _pendingTopic or window._pendingTopicData (set by global _startQuiz)
+    if (!_pendingTopic && window._pendingTopicData) {
+      _pendingTopic = window._pendingTopicData;
+    }
     if (!_pendingTopic) { navigate('topics'); return; }
 
     const { name:topic, category, difficulty } = _pendingTopic;
@@ -1347,6 +1358,7 @@ const App = (() => {
     const el     = e.target.closest('[data-action]');
     if (!el) return;
     const action = el.dataset.action;
+    console.log('[QuizCraft] Action:', action, el.dataset);
 
     switch(action) {
       case 'toggle-theme':
@@ -1458,4 +1470,110 @@ const App = (() => {
 })();
 
 window.App = App;
+
+// Global function called directly from topic card buttons
+window._startQuiz = function(topicName, category, difficulty) {
+  console.log('[QuizCraft] _startQuiz called:', topicName, category, difficulty);
+
+  // Store pending topic
+  window._pendingTopicData = { name: topicName, category: category, difficulty: difficulty || 'medium' };
+
+  // Check profile
+  const profile = Storage.UserProfile.get();
+  if (!profile || !profile.name || profile.name.trim() === '') {
+    console.log('[QuizCraft] No profile — going to setup');
+    window.location.hash = 'profile-setup';
+    return;
+  }
+
+  // Show difficulty modal directly
+  _showQuizModal(topicName, category, difficulty || 'medium');
+};
+
+// Global modal function
+window._showQuizModal = function(name, category, defaultDiff) {
+  document.getElementById('_quizStartModal')?.remove();
+
+  const lang = Storage.Language.get();
+  let selLang = lang;
+  let selDiff = defaultDiff || 'medium';
+
+  const diffColors = { easy:'#22c55e', medium:'#f59e0b', hard:'#ef4444' };
+
+  const wrap = document.createElement('div');
+  wrap.id = '_quizStartModal';
+
+  // Build HTML using concatenation to avoid template literal conflicts
+  var html = '<div class="modal fade" id="_qsmInner" tabindex="-1">'
+    + '<div class="modal-dialog modal-dialog-centered">'
+    + '<div class="modal-content" style="background:#13131f;border:1px solid rgba(99,102,241,0.4);border-radius:16px;color:#f1f5f9">'
+    + '<div class="modal-header border-0 pb-0">'
+    + '<h5 class="modal-title">' + name + '</h5>'
+    + '<button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>'
+    + '</div>'
+    + '<div class="modal-body">'
+    + '<p class="text-muted small mb-3">Select language and difficulty</p>'
+    + '<div class="mb-3"><div class="d-flex gap-2">'
+    + '<button class="btn btn-sm flex-fill ' + (lang==='en'?'btn-primary':'btn-outline-secondary') + '" data-qsm-lang="en">\uD83C\uDDEC\uD83C\uDDE7 English</button>'
+    + '<button class="btn btn-sm flex-fill ' + (lang==='hi'?'btn-primary':'btn-outline-secondary') + '" data-qsm-lang="hi">\uD83C\uDDEE\uD83C\uDDF3 Hindi</button>'
+    + '<button class="btn btn-sm flex-fill ' + (lang==='te'?'btn-primary':'btn-outline-secondary') + '" data-qsm-lang="te">\uD83C\uDFF3\uFE0F Telugu</button>'
+    + '</div></div>'
+    + '<div class="row g-2 mb-3">'
+    + ['easy','medium','hard'].map(function(d) {
+        var icons = {easy:'😊', medium:'🤔', hard:'😤'};
+        var labels = {easy:'Easy', medium:'Medium', hard:'Hard'};
+        var c = diffColors[d];
+        var active = d === defaultDiff;
+        return '<div class="col-4">'
+          + '<button class="btn w-100 py-3" data-qsm-diff="' + d + '"'
+          + ' style="border:1px solid ' + c + '44;background:' + (active ? c+'33' : 'transparent') + ';color:' + c + '">'
+          + '<div style="font-size:1.5rem">' + icons[d] + '</div>'
+          + '<div style="font-size:0.8rem;font-weight:600">' + labels[d] + '</div>'
+          + '</button></div>';
+      }).join('')
+    + '</div>'
+    + '</div>'
+    + '<div class="modal-footer border-0 pt-0">'
+    + '<button class="btn btn-primary w-100 py-2" id="_qsmStart">\uD83D\uDE80 Start Quiz</button>'
+    + '</div>'
+    + '</div></div></div>';
+
+  wrap.innerHTML = html;
+  document.body.appendChild(wrap);
+
+  var modalEl = wrap.querySelector('#_qsmInner');
+  var bsModal = new bootstrap.Modal(modalEl);
+
+  wrap.querySelectorAll('[data-qsm-lang]').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      selLang = btn.dataset.qsmLang;
+      Storage.Language.set(selLang);
+      wrap.querySelectorAll('[data-qsm-lang]').forEach(function(b) {
+        b.className = 'btn btn-sm flex-fill ' + (b.dataset.qsmLang === selLang ? 'btn-primary' : 'btn-outline-secondary');
+      });
+    });
+  });
+
+  wrap.querySelectorAll('[data-qsm-diff]').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      selDiff = btn.dataset.qsmDiff;
+      wrap.querySelectorAll('[data-qsm-diff]').forEach(function(b) {
+        b.style.background = b.dataset.qsmDiff === selDiff
+          ? diffColors[selDiff] + '33' : 'transparent';
+      });
+    });
+  });
+
+  wrap.querySelector('#_qsmStart').addEventListener('click', function() {
+    bsModal.hide();
+    window._pendingTopicData = { name: name, category: category, difficulty: selDiff };
+    Storage.Language.set(selLang);
+    setTimeout(function() { window.location.hash = 'quiz'; }, 300);
+  });
+
+  modalEl.addEventListener('hidden.bs.modal', function() { wrap.remove(); });
+  bsModal.show();
+};
+
+
 window.addEventListener('DOMContentLoaded', () => App.init());
